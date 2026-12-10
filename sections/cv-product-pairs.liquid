@@ -1,0 +1,35 @@
+{%- liquid
+  assign paired_products = product.metafields.custom.paired_products.value | default: section.settings.products
+  assign rail_id = 'PairedProducts-' | append: section.id
+-%}
+{% render 'clix-shop-rail-assets' %}
+{%- if paired_products != blank -%}
+  <div class="cv-wrap cv-section-space cv-products">
+    {% render 'cv-product-rail', products: paired_products, limit: 8, columns: 4, rail_id: rail_id, heading: section.settings.heading %}
+  </div>
+{%- else -%}
+  <product-recommendations
+    class="cv-paired-recommendations"
+    data-url="{{ routes.product_recommendations_url }}?limit=8&amp;intent=complementary"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ product.id }}"
+  >
+    {%- if recommendations.performed and recommendations.products != blank -%}
+      <div class="cv-wrap cv-section-space cv-products">
+        {% render 'cv-product-rail', products: recommendations.products, limit: 8, columns: 4, rail_id: rail_id, heading: section.settings.heading %}
+      </div>
+    {%- endif -%}
+  </product-recommendations>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product pairings",
+  "enabled_on": {"templates": ["product"]},
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Pair with"},
+    {"type": "product_list", "id": "products", "label": "Selected products", "limit": 8, "info": "Use complementary recommendations when no products are selected."}
+  ],
+  "presets": [{"name": "Product pairings"}]
+}
+{% endschema %}

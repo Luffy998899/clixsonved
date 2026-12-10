@@ -1,0 +1,18 @@
+{% doc %}
+  Displays a guide with optional original imagery and a link.
+  @param {string} [title] - Guide title.
+  @param {string} [note] - Guide description.
+  @param {image} [image] - Merchant image.
+  @param {string} [photograph] - Bundled botanical image key.
+  @param {string} [link] - Guide URL.
+  @param {string} [label] - Context label.
+{% enddoc %}
+<article class="cv-editorial-card">
+  {%- capture media -%}{% render 'cv-photo', image: image, photograph: photograph %}{%- endcapture -%}
+  {% if media != blank %}<div class="cv-editorial-card__media">{{ media }}</div>{% endif %}
+  <div class="cv-editorial-card__body">
+    <p class="cv-editorial-card__label">{{ label | escape }}</p>
+    <h3>{% if link != blank %}<a href="{{ link }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</h3>
+    {% if note != blank %}<p>{{ note | escape }}</p>{% endif %}
+  </div>
+</article>

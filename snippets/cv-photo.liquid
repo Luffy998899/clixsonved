@@ -1,0 +1,118 @@
+{% doc %}
+  Outputs a merchant image or a bundled Clixsonveda campaign image.
+  @param {image} [image] - Optional merchant desktop photo.
+  @param {image} [mobile] - Optional merchant mobile photo.
+  @param {string} [photograph] - Bundled campaign or ingredient image key.
+  @param {string} [mobile_photograph] - Optional bundled mobile crop.
+  @param {string} [alt] - Descriptive alternative text.
+  @param {string} [sizes] - Responsive desktop sizes.
+  @param {boolean} [campaign_crops] - Enable the dedicated split campaign crops.
+  @param {boolean} [eager] - Prioritize the first campaign photo.
+  @param {number} [focal_y] - Focal point for stock imagery.
+{% enddoc %}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign assets = 'none:|hero:clix-campaign-wide.webp|hero_mobile:clix-campaign-mobile.webp|botanical_campaign:clix-botanical-campaign.webp|amla:clix-botanical-amla.webp|tulsi:clix-botanical-tulsi.webp|turmeric:clix-botanical-turmeric.webp|roots:clix-botanical-roots.webp|tea:clix-botanical-tea.webp|rituals:clix-botanical-rituals.webp|amla_campaign:clix-packshot-amla.webp|tulsi_campaign:clix-packshot-tulsi.webp|turmeric_campaign:clix-packshot-turmeric.webp' | split: '|'
+  if mobile == blank and mobile_photograph != blank
+    for asset in assets
+      assign parts = asset | split: ':'
+      if parts.first == mobile_photograph
+        assign mobile_asset = parts[1]
+        break
+      endif
+    endfor
+  endif
+  assign alt = alt | default: image.alt | default: mobile.alt
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign focal_y = focal_y | default: 50
+  case photograph
+    when 'botanical_campaign'
+      assign source = 'clix-botanical-campaign.webp'
+      assign stock_alt = 'Herbal infusion poured from a glass pot into a clay cup'
+      assign source_width = 1000
+      assign source_height = 670
+    when 'hero'
+      assign source = 'clix-campaign-wide.webp'
+      assign stock_alt = 'Clixsonveda campaign with amla, tulsi and turmeric'
+      assign source_width = 2098
+      assign source_height = 749
+    when 'hero_mobile'
+      assign source = 'clix-campaign-mobile.webp'
+      assign stock_alt = 'Clixsonveda campaign with amla, tulsi and turmeric'
+      assign source_width = 760
+      assign source_height = 670
+    when 'amla'
+      assign source = 'clix-botanical-amla.webp'
+      assign stock_alt = 'Fresh amla fruit'
+      assign source_width = 412
+      assign source_height = 412
+    when 'tulsi'
+      assign source = 'clix-botanical-tulsi.webp'
+      assign stock_alt = 'Fresh tulsi leaves and flowers'
+      assign source_width = 412
+      assign source_height = 412
+    when 'turmeric'
+      assign source = 'clix-botanical-turmeric.webp'
+      assign stock_alt = 'Turmeric roots and ground turmeric'
+      assign source_width = 412
+      assign source_height = 412
+    when 'roots'
+      assign source = 'clix-botanical-roots.webp'
+      assign stock_alt = 'Botanical roots with a wooden bowl'
+      assign source_width = 412
+      assign source_height = 412
+    when 'tea'
+      assign source = 'clix-botanical-tea.webp'
+      assign stock_alt = 'Herbal infusion and natural ingredients'
+      assign source_width = 412
+      assign source_height = 412
+    when 'rituals'
+      assign source = 'clix-botanical-rituals.webp'
+      assign stock_alt = 'An herbal infusion poured into a clay cup'
+      assign source_width = 412
+      assign source_height = 412
+    when 'amla_campaign'
+      assign source = 'clix-packshot-amla.webp'
+      assign stock_alt = 'Clixsonveda amla campaign artwork'
+      assign source_width = 540
+      assign source_height = 540
+    when 'tulsi_campaign'
+      assign source = 'clix-packshot-tulsi.webp'
+      assign stock_alt = 'Clixsonveda tulsi campaign artwork'
+      assign source_width = 540
+      assign source_height = 540
+    when 'turmeric_campaign'
+      assign source = 'clix-packshot-turmeric.webp'
+      assign stock_alt = 'Clixsonveda turmeric campaign artwork'
+      assign source_width = 540
+      assign source_height = 540
+  endcase
+-%}
+{%- if image != blank or mobile != blank or source != blank or mobile_asset != blank -%}
+  <picture>
+    {%- if mobile != blank and image != blank or mobile != blank and source != blank -%}
+      <source media="(max-width: 989px)" sizes="100vw" srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
+    {%- elsif campaign_crops and image == blank and photograph == 'botanical_campaign' and mobile_asset == blank -%}
+      <source media="(max-width: 749px)" sizes="100vw" srcset="{{ 'clix-botanical-campaign-phone-480.webp' | asset_url }} 480w, {{ 'clix-botanical-campaign-phone-800.webp' | asset_url }} 800w" width="800" height="640">
+      <source media="(max-width: 989px)" srcset="{{ 'clix-botanical-campaign-tablet.webp' | asset_url }}" width="1000" height="563">
+    {%- elsif mobile_asset != blank -%}
+      <source media="(max-width: 989px)" srcset="{{ mobile_asset | asset_url }}">
+    {%- endif -%}
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1920 | image_tag: widths: '360, 480, 640, 800, 1000, 1200, 1500, 1920', sizes: sizes, loading: loading, fetchpriority: priority, alt: alt }}
+    {%- elsif source != blank -%}
+      <img src="{{ source | asset_url }}" width="{{ source_width }}" height="{{ source_height }}"
+        alt="{{ alt | default: stock_alt | escape }}" style="object-position: 50% {{ focal_y }}%"
+        loading="{{ loading }}" fetchpriority="{{ priority }}">
+    {%- elsif mobile != blank -%}
+      {{ mobile | image_url: width: 1200 | image_tag: widths: '360, 480, 640, 800, 1000, 1200', sizes: sizes, loading: loading, fetchpriority: priority, alt: alt }}
+    {%- else -%}
+      <img src="{{ mobile_asset | asset_url }}" width="760" height="670" alt="{{ alt | escape }}" loading="{{ loading }}" fetchpriority="{{ priority }}">
+    {%- endif -%}
+  </picture>
+{%- endif -%}

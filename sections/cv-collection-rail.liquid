@@ -1,0 +1,147 @@
+{%- liquid
+  assign source = section.settings.collection
+  if source.products == nil
+    assign handle = source | default: section.settings.collection_handle | strip
+    if handle != blank
+      assign source = collections[handle]
+    endif
+  endif
+  assign products = source.products
+  assign product_count = products.size | default: 0 | plus: 0
+  assign heading = section.settings.heading | default: source.title
+  assign preview_count = section.settings.columns | minus: product_count | at_least: 0
+  if product_count == 0 and section.settings.full_preview
+    assign preview_count = section.blocks.size
+  endif
+  assign list_id = 'CatalogGrid-' | append: section.id
+  assign skip_styles = false
+-%}
+{%- if product_count > 0 or section.blocks.size > 0 -%}
+  {% render 'clix-shop-rail-assets' %}
+  <div class="cv-wrap cv-section-space cv-catalog-shelf" id="{{ section.settings.anchor | handleize | default: list_id }}">
+    {% render 'cv-section-heading', heading: heading, url: source.url %}
+    <ul class="cv-catalog-grid list-unstyled" role="list" aria-label="{{ heading | escape }}" style="--cv-grid-columns: {{ section.settings.columns }}">
+      {% for item in products limit: section.settings.limit %}
+        <li>
+          {% render 'card-product', card_product: item, media_aspect_ratio: 'square', show_secondary_image: true, show_rating: true, section_id: list_id, quick_add: 'none', product_view_context: 'collection', skip_styles: skip_styles %}
+        </li>
+        {% assign skip_styles = true %}
+      {% endfor %}
+      {% if preview_count > 0 and product_count == 0 %}
+        {% for block in section.blocks limit: 4 %}
+          {% assign preview_product = block.settings.product %}
+          <li {{ block.shopify_attributes }}>
+            {% if preview_product != blank %}
+              {% assign preview_id = list_id | append: '-' | append: block.id %}
+              {% render 'card-product', card_product: preview_product, media_aspect_ratio: 'square', show_secondary_image: true, show_rating: true, section_id: preview_id, quick_add: 'none', product_view_context: 'collection', skip_styles: skip_styles %}
+              {% assign skip_styles = true %}
+            {% else %}
+              <div class="card-wrapper product-card-wrapper cv-shop-card">
+                <div class="card card--standard card--media">
+                  <div class="card__inner ratio" style="--ratio-percent: 100%;">
+                    <div class="card__media">
+                      <div class="media media--transparent media--hover-effect">
+                        {% assign mock_photo = block.settings.photograph | default: 'turmeric' %}
+                        {% render 'cv-photo', photograph: mock_photo, sizes: '(min-width: 990px) 25vw, 50vw' %}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card__content">
+                    <div class="card__information">
+                      <h3 class="card__heading">
+                        <a href="{{ routes.all_products_collection_url }}" class="full-unstyled-link">
+                          {{ block.settings.title | default: 'Ayurvedic Herbal Formula' | escape }}
+                        </a>
+                      </h3>
+                      <div class="card-information">
+                        <div class="price price--on-sale">
+                          <div class="price__container">
+                            <div class="price__sale">
+                              <span class="price-item price-item--regular"><s>Rs. 999.00</s></span>
+                              <span class="price-item price-item--sale">Rs. 799.00</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="cv-wrap cv-section-space">{{ section.settings.heading | default: 'Collection carousel' | escape }} · Select a collection with published products.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ayurveda collection grid",
+  "class": "cv-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {"type": "text", "id": "collection_handle", "label": "Fallback collection handle", "info": "Used when no collection is selected."},
+    {"type": "text", "id": "anchor", "label": "Section link ID", "info": "Optional ID for linking to this collection from another section."},
+    {"type": "checkbox", "id": "full_preview", "label": "Show all guides before products are available", "default": false},
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to load",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Visible desktop columns",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [{
+    "type": "preview",
+    "name": "Category preview",
+    "settings": [
+      {"type": "text", "id": "title", "label": "Guide title"},
+      {"type": "text", "id": "note", "label": "Guide description"},
+      {"type": "product", "id": "product", "label": "Real product for empty collection"},
+      {"type": "image_picker", "id": "image", "label": "Guide photo"},
+      {"type": "text", "id": "photograph", "label": "Bundled image key", "info": "amla, tulsi, turmeric, roots, tea, or rituals"},
+      {"type": "url", "id": "link", "label": "Guide link"}
+    ]
+  }],
+  "presets": [
+    {
+      "name": "Ayurveda collection grid"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('.cv-shop-card');
+    if (!card || e.target.closest('button, a, input, select')) return;
+    var link = card.querySelector('.card__heading a');
+    if (link && link.href) {
+      window.location.href = link.href;
+    }
+  });
+</script>

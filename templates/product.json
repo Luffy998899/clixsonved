@@ -1,0 +1,177 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price"
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "trust_note": {
+          "type": "clix_trust",
+          "settings": {
+            "checkout_details": true
+          }
+        },
+        "description": {
+          "type": "description"
+        },
+        "vendor": {
+          "type": "cv_vendor",
+          "settings": {
+            "brand": "Clixson Ayurveda"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "trust_note",
+        "description",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 16,
+        "padding_bottom": 20,
+        "clix_sticky_purchase": false
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 5,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "faq": {
+      "type": "cv-faq",
+      "settings": {
+        "heading": "Product FAQs"
+      },
+      "blocks": {
+        "shipping": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I see delivery options?",
+            "answer": "<p>Enter your delivery address at checkout to see the shipping options and charges for your order.</p>"
+          }
+        },
+        "support": {
+          "type": "question",
+          "settings": {
+            "question": "Who can I ask a question about this product?",
+            "answer": "<p>Use our <a href=\"/pages/contact\">Contact page</a> for questions about the product label or your order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "support"
+      ]
+    },
+    "information": {
+      "type": "cv-product-content",
+      "settings": {
+        "heading": "Product information"
+      },
+      "blocks": {
+        "details": {
+          "type": "cv_product_content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "details"
+      ]
+    },
+    "reviews": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "pairings": {
+      "type": "cv-product-pairs",
+      "settings": {
+        "heading": "Pair with"
+      }
+    },
+    "cv_reviews": {
+      "type": "cv-product-reviews",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "information",
+    "disclosures",
+    "reviews",
+    "pairings",
+    "cv_reviews",
+    "related-products",
+    "faq"
+  ]
+}

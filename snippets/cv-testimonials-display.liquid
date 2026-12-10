@@ -1,0 +1,68 @@
+{% doc %}
+  Renders the review section with optional, labeled preview cards.
+  @param {object} review_section - The testimonials section to render.
+  @param {boolean} [preview] - Include test testimonial blocks.
+{% enddoc %}
+{%- liquid
+  assign review_count = 0
+  for block in review_section.blocks
+    if block.settings.quote == blank
+      continue
+    endif
+    if block.settings.test_only and preview != true
+      continue
+    endif
+    assign review_count = review_count | plus: 1
+  endfor
+
+  assign row_count = 1
+  if review_count >= 4
+    assign row_count = 2
+  endif
+-%}
+{% if review_count > 0 %}
+  <div class="cv-testimonials cv-section-space">
+    <div class="cv-wrap">
+      {% render 'cv-section-heading', heading: review_section.settings.heading %}
+      {% if preview %}
+        <p class="cv-testimonials__sample-note">{{ 'clixsonveda.testimonials.preview_note' | t }}</p>
+      {% endif %}
+    </div>
+    <div class="cv-testimonials__rows">
+      {% for row_index in (1..row_count) %}
+        <cv-marquee class="cv-marquee cv-testimonial-marquee" role="region" aria-label="{{ review_section.settings.heading | escape }} {{ row_index }}" style="--cv-cycle: {{ review_section.settings.speed }}s"{% if row_index == 2 %} data-direction="right"{% endif %}>
+          <div class="cv-marquee__clip">
+            <div class="cv-marquee__track">
+              <ul class="cv-marquee__group list-unstyled" role="list">
+                {%- assign visible_index = 0 -%}
+                {%- for block in review_section.blocks -%}
+                  {%- if block.settings.quote == blank -%}{%- continue -%}{%- endif -%}
+                  {%- if block.settings.test_only and preview != true -%}{%- continue -%}{%- endif -%}
+                  {%- assign block_row = visible_index | modulo: row_count | plus: 1 -%}
+                  {%- assign visible_index = visible_index | plus: 1 -%}
+                  {%- if block_row == row_index -%}
+                    {% render 'cv-testimonial-card', block: block %}
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+          {% render 'cv-motion-button', label: 'testimonials' %}
+        </cv-marquee>
+      {% endfor %}
+    </div>
+  </div>
+{% elsif review_section.settings.show_empty %}
+  <div class="cv-testimonials cv-section-space">
+    <div class="cv-wrap">
+      {% render 'cv-section-heading', heading: review_section.settings.heading %}
+      <div class="cv-testimonials__empty">
+        <p>{{ review_section.settings.empty_text | escape }}</p>
+        {% assign contact_url = pages.contact.url | default: '#clixsonveda-support' %}
+        <a href="{{ contact_url }}">{{ 'clixsonveda.testimonials.share' | t }}</a>
+      </div>
+    </div>
+  </div>
+{% elsif request.design_mode %}
+  <p class="cv-wrap cv-section-space">Add verified customer feedback to show this carousel.</p>
+{% endif %}

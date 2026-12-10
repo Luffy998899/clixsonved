@@ -1,0 +1,60 @@
+{% doc %}
+  Renders approved delivery and trust information beneath the native purchase controls.
+  @param {product} product - Current Shopify product.
+  @param {object} block - Product trust block and fallback settings.
+{% enddoc %}
+{% assign delivery = product.metafields.custom.delivery_estimate.value | default: block.settings.delivery %}
+{% assign offer = product.metafields.custom.offer_details %}
+{% if delivery != blank or block.settings.text != blank or block.settings.badge != blank or block.settings.checkout_details or offer.value != blank or block.settings.offer != blank %}
+  <div class="cv-product-trust quick-add-hidden" {{ block.shopify_attributes }}>
+    {% if offer.value != blank or block.settings.offer != blank %}
+      <div class="cv-product-offer rte">
+        {% if offer.value != blank %}{{ offer | metafield_tag }}{% else %}{{ block.settings.offer }}{% endif %}
+      </div>
+    {% endif %}
+    {% if block.settings.badge != blank %}
+      {% render 'cv-photo', image: block.settings.badge, sizes: '(min-width: 750px) 400px, 94vw' %}
+    {% endif %}
+      <div class="cv-safe-checkout">
+        <span class="cv-safe-checkout__label">Guaranteed <strong>SAFE</strong> Checkout</span>
+        <div class="cv-safe-checkout__icons" aria-hidden="true">
+          <span class="cv-pay-pill">VISA</span>
+          <span class="cv-pay-pill">Mastercard</span>
+          <span class="cv-pay-pill">UPI</span>
+          <span class="cv-pay-pill">RuPay</span>
+          <span class="cv-pay-pill">COD</span>
+        </div>
+      </div>
+
+      <div class="cv-delivery-strip">
+        <div class="cv-delivery-strip__item">
+          {{ 'icon-truck.svg' | inline_asset_content }}
+          <span>Est. delivery time: <strong>5–6 days</strong></span>
+        </div>
+        <div class="cv-delivery-strip__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Free shipping on <strong>all orders</strong></span>
+        </div>
+      </div>
+
+      <div class="cv-product-badges">
+        <div class="cv-product-badge-card">
+          <img src="{{ 'badge-natural.jpg' | asset_url }}" alt="100% Ayurvedic Products" width="56" height="56" loading="lazy">
+          <span>100% Ayurvedic<br>Products</span>
+        </div>
+        <div class="cv-product-badge-card">
+          <img src="{{ 'badge-free-shipping.webp' | asset_url }}" alt="Free and Fast Shipping" width="56" height="56" loading="lazy">
+          <span>Free and Fast<br>Shipping</span>
+        </div>
+        <div class="cv-product-badge-card">
+          <img src="{{ 'badge-non-toxic.webp' | asset_url }}" alt="No Harmful Chemicals" width="56" height="56" loading="lazy">
+          <span>No Harmful<br>Chemicals</span>
+        </div>
+        <div class="cv-product-badge-card">
+          <img src="{{ 'badge-secure-payments.avif' | asset_url }}" alt="Safe Secure Payments" width="56" height="56" loading="lazy">
+          <span>Safe Secure<br>Payments</span>
+        </div>
+      </div>
+    {% if block.settings.text != blank %}<div class="rte">{{ block.settings.text }}</div>{% endif %}
+  </div>
+{% endif %}

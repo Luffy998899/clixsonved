@@ -1,0 +1,35 @@
+{%- capture content -%}
+  {%- for block in section.blocks -%}
+    {%- render 'clix-product-details', product: product, block: block -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% if content != blank %}
+  <div class="cv-wrap cv-section-space cv-product-content">
+    {% render 'cv-section-heading', heading: section.settings.heading %}
+    {{ content }}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product information",
+  "enabled_on": {"templates": ["product"]},
+  "settings": [{"type": "text", "id": "heading", "label": "Heading", "default": "Product information"}],
+  "blocks": [{
+    "type": "cv_product_content",
+    "name": "Product details",
+    "limit": 1,
+    "settings": [
+      {"type": "text", "id": "description_heading", "label": "About heading"},
+      {"type": "text", "id": "benefits_heading", "label": "Benefits heading"},
+      {"type": "text", "id": "ingredients_heading", "label": "Ingredients heading"},
+      {"type": "text", "id": "how_to_use_heading", "label": "Usage heading"},
+      {"type": "text", "id": "specifications_heading", "label": "Specifications heading"},
+      {"type": "text", "id": "why_choose_heading", "label": "Brand heading"},
+      {"type": "richtext", "id": "shipping", "label": "Approved shipping and return details"},
+      {"type": "richtext", "id": "care", "label": "Customer support"}
+    ]
+  }],
+  "presets": [{"name": "Product information", "blocks": [{"type": "cv_product_content"}]}]
+}
+{% endschema %}

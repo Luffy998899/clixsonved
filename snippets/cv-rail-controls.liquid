@@ -1,0 +1,10 @@
+{% doc %}
+  Provides navigation for a Clixsonveda scrolling list.
+  @param {string} rail_id - Unique ID of the scrollable list.
+  @param {string} previous - Accessible name of the previous button.
+  @param {string} next - Accessible name of the next button.
+{% enddoc %}
+<div class="cv-rail__actions" data-cv-controls hidden>
+  <button class="cv-icon-button" type="button" data-cv-prev aria-label="{{ previous | escape }}" aria-controls="{{ rail_id }}">{% render 'cv-icon', name: 'previous' %}</button>
+  <button class="cv-icon-button" type="button" data-cv-next aria-label="{{ next | escape }}" aria-controls="{{ rail_id }}">{% render 'cv-icon', name: 'next' %}</button>
+</div>

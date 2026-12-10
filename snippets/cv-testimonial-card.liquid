@@ -1,0 +1,31 @@
+{% doc %}
+  Renders an approved customer quote with its optional attribution and rating.
+  @param {object} block - Testimonial block.
+{% enddoc %}
+<li class="cv-testimonial" data-cv-card {{ block.shopify_attributes }}>
+  <figure>
+    {% if block.settings.customer != blank or block.settings.avatar != blank or block.settings.detail != blank or block.settings.test_only %}
+      <figcaption class="cv-testimonial__customer">
+        {% if block.settings.avatar != blank %}
+          {{ block.settings.avatar | image_url: width: 64 | image_tag: class: 'cv-testimonial__avatar', width: 32, height: 32, alt: '', loading: 'lazy' }}
+        {% elsif block.settings.customer != blank %}
+          <span class="cv-testimonial__avatar" aria-hidden="true">{{ block.settings.customer | strip | slice: 0, 1 | upcase | escape }}</span>
+        {% endif %}
+        <span>
+          {% if block.settings.customer != blank %}<span class="cv-testimonial__name">{{ block.settings.customer | escape }}</span>{% endif %}
+          {% if block.settings.test_only %}
+            <span class="cv-testimonial__detail">{{ 'clixsonveda.testimonials.preview_card' | t }}</span>
+          {% elsif block.settings.detail != blank %}
+            <span class="cv-testimonial__detail">{{ block.settings.detail | escape }}</span>
+          {% endif %}
+        </span>
+      </figcaption>
+    {% endif %}
+    {% if block.settings.rating > 0 %}
+      <span class="cv-testimonial__rating" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
+        {%- for star in (1..block.settings.rating) -%}&#9733;{%- endfor -%}
+      </span>
+    {% endif %}
+    <blockquote>{{ block.settings.quote | escape | newline_to_br }}</blockquote>
+  </figure>
+</li>

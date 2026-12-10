@@ -1,0 +1,60 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "cv-marquee",
+      "settings": {
+        "label": "Store announcements",
+        "inverted": true,
+        "show_social": true,
+        "auto_rotate": true,
+        "interval": 6
+      },
+      "blocks": {
+        "welcome": {
+          "type": "message",
+          "settings": {
+            "text": "Explore Clixsonveda Ayurveda",
+            "link": "/collections/all"
+          }
+        },
+        "about": {
+          "type": "message",
+          "settings": {
+            "text": "Get to know Clixsonveda",
+            "link": "/#about-clixsonveda"
+          }
+        }
+      },
+      "block_order": [
+        "welcome",
+        "about"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "logo_position": "middle-left",
+        "menu": "",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "clix_home_links": true,
+        "clix_mobile_categories": false
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

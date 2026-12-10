@@ -1,0 +1,99 @@
+{%- capture messages -%}
+  {%- assign message_count = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign message_count = message_count | plus: 1 -%}
+    <div class="cv-announcement__item" {% if message_count > 1 %}hidden{% endif %} {{ block.shopify_attributes }}>
+      {% if block.settings.link != blank %}
+        <a class="cv-announcement__link" href="{{ block.settings.link }}">
+          <span>{{ block.settings.text | escape }}</span>
+          <span class="cv-announcement__indicator" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+        </a>
+      {% else %}
+        {{ block.settings.text | escape }}
+      {% endif %}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if message_count > 0 -%}
+  <div class="cv-announcement{% if section.settings.inverted %} cv-announcement--dark{% endif %}">
+    <div class="cv-announcement__inner">
+      {% if section.settings.show_social %}{% render 'social-icons', class: 'cv-announcement__social' %}{% endif %}
+      <cv-announcement-slider class="cv-announcement__slider" role="region" aria-label="{{ section.settings.label | escape }}" data-cv-label="Announcement" style="--cv-slide-ms: {{ section.settings.interval | times: 1000 }}">
+        <div class="cv-announcement__controls{% if message_count > 1 %} cv-announcement__controls--multiple{% endif %}"{% if message_count > 1 %} data-cv-controls{% endif %}>
+          {% if message_count > 1 %}
+            <button class="cv-announcement__button" type="button" aria-label="Previous announcement" aria-controls="Announcements-{{ section.id }}" data-cv-prev>{% render 'cv-icon', name: 'previous' %}</button>
+          {% endif %}
+          <div class="cv-announcement__stage" id="Announcements-{{ section.id }}" data-cv-stage>{{ messages }}</div>
+          {% if message_count > 1 %}
+            <button class="cv-announcement__button" type="button" aria-label="Next announcement" aria-controls="Announcements-{{ section.id }}" data-cv-next>{% render 'cv-icon', name: 'next' %}</button>
+            {% if section.settings.auto_rotate %}{% render 'cv-motion-button', label: 'announcements' %}{% endif %}
+            <span class="visually-hidden" data-cv-slide-status aria-live="polite"></span>
+          {% endif %}
+        </div>
+      </cv-announcement-slider>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Clixsonveda announcements",
+  "class": "cv-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media links",
+      "info": "Uses the profile URLs in Theme settings → Social media.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "default": "Store announcements"
+    },
+    {"type": "checkbox", "id": "auto_rotate", "label": "Rotate announcements automatically", "default": false},
+    {"type": "range", "id": "interval", "label": "Time per announcement", "min": 3, "max": 12, "step": 1, "default": 6, "unit": "s"},
+    {
+      "type": "checkbox",
+      "id": "inverted",
+      "label": "Light text on forest green",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Message",
+          "default": "Discover Clixsonveda"
+        },
+        {"type": "url", "id": "link", "label": "Optional link"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Clixsonveda announcements",
+      "blocks": [
+        {
+          "type": "message"
+        },
+        {
+          "type": "message",
+          "settings": {
+            "text": "Ayurveda for every day"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+{% doc %}
+  Renders fallback navigation when a Shopify menu has not been selected.
+  @param {string} [item_class] - Link class for the navigation surface.
+  @param {boolean} [desktop] - Enables the product dropdown.
+  @param {boolean} [categories] - Outputs collection links for the optional category bar.
+{% enddoc %}
+{%- liquid
+  assign labels = 'Home|Products|Nutrition|About|Contact|FAQ' | split: '|'
+  assign category_handles = 'ayurvedic-syrups|ayurvedic-joint-care|joint-health-care|weight-management' | split: '|'
+  if categories
+    assign labels = 'Products|Nutrition' | split: '|'
+  endif
+-%}
+{%- for label in labels -%}
+  {%- liquid
+    assign url = routes.root_url
+    case label
+      when 'Products'
+        assign url = routes.all_products_collection_url
+      when 'Nutrition'
+        assign url = pages.nutrition.url
+        if url == blank
+          assign url = routes.root_url | append: '#nutrition'
+        endif
+      when 'About'
+        assign url = pages.about-us.url | default: routes.root_url
+        if pages.about-us == blank
+          assign url = routes.root_url | append: '#about-clixsonveda'
+        endif
+      when 'Contact'
+        assign url = pages.contact.url | default: routes.root_url
+        if pages.contact == blank
+          assign url = routes.root_url | append: '#clixsonveda-support'
+        endif
+      when 'FAQ'
+        assign url = pages.faq.url | default: pages.faqs.url
+        if url == blank
+          assign url = routes.root_url | append: '#store-faq'
+        endif
+    endcase
+  -%}
+  <li>
+    {%- if desktop and label == 'Products' -%}
+      <header-menu>
+        <details id="Details-Clixsonveda-Products" class="cv-fallback-menu">
+          <summary class="{{ item_class }}">Products</summary>
+          <ul class="cv-fallback-menu__links list-unstyled" role="list">
+            <li><a href="{{ url }}">All products</a></li>
+            {%- for handle in category_handles -%}
+              {%- assign category = collections[handle] -%}
+              {%- if category != blank -%}<li><a href="{{ category.url }}">{{ category.title | escape }}</a></li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </details>
+      </header-menu>
+    {%- else -%}
+      <a href="{{ url | escape }}"{% if item_class != blank %} class="{{ item_class }}"{% endif %}{% if url == request.path %} aria-current="page"{% endif %}><span{% if url == request.path %} class="header__active-menu-item"{% endif %}>{{ label | escape }}</span></a>
+    {%- endif -%}
+  </li>
+{%- endfor -%}

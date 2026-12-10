@@ -1,0 +1,7 @@
+{% doc %}
+  Renders the supplied Clixson Ayurveda logo when a merchant override is absent.
+  @param {boolean} [lazy] - Lazy-load the footer image.
+{% enddoc %}
+<img class="cv-brand-logo" src="{{ 'clixson-ayurveda-logo.webp' | asset_url }}"
+  alt="Clixson Ayurveda" width="640" height="259"
+  {% if lazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %}>

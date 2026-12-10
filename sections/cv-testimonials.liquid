@@ -1,0 +1,42 @@
+{%- liquid
+  assign preview = false
+  if request.design_mode or section.settings.show_testimonials_preview
+    for block in section.blocks
+      if block.settings.test_only and block.settings.quote != blank
+        assign preview = true
+        break
+      endif
+    endfor
+  endif
+  render 'cv-testimonials-display', review_section: section, preview: preview
+-%}
+
+{% schema %}
+{
+  "name": "Customer testimonials",
+  "class": "cv-section",
+  "max_blocks": 16,
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Testimonials"},
+    {"type": "checkbox", "id": "show_empty", "label": "Show section before reviews are added", "default": false},
+    {"type": "checkbox", "id": "show_testimonials_preview", "label": "Show test testimonials", "info": "Shows labeled sample cards in this theme. Turn off before publishing.", "default": false},
+    {"type": "text", "id": "empty_text", "label": "Text before reviews are added", "default": "Tried something from Clixsonveda? Tell us about your experience."},
+    {"type": "range", "id": "speed", "label": "Time per loop", "min": 20, "max": 80, "step": 5, "default": 20, "unit": "s"}
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Customer testimonial",
+      "settings": [
+        {"type": "textarea", "id": "quote", "label": "Approved customer quote"},
+        {"type": "text", "id": "customer", "label": "Approved attribution"},
+        {"type": "text", "id": "detail", "label": "Approved profile detail"},
+        {"type": "image_picker", "id": "avatar", "label": "Approved profile photo"},
+        {"type": "range", "id": "rating", "label": "Customer rating (0 hides stars)", "min": 0, "max": 5, "step": 1, "default": 0},
+        {"type": "checkbox", "id": "test_only", "label": "Test testimonial", "default": false}
+      ]
+    }
+  ],
+  "presets": [{"name": "Customer testimonials"}]
+}
+{% endschema %}

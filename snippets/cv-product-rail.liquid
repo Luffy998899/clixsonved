@@ -1,0 +1,25 @@
+{% doc %}
+  Renders a horizontally scrollable list of real product cards.
+  @param {product[]} products - The products to render.
+  @param {number} limit - Maximum number of products.
+  @param {number} columns - Number of desktop columns.
+  @param {string} rail_id - Unique ID for the list.
+  @param {string} heading - Accessible description.
+  @param {string} [link] - Optional collection URL.
+{% enddoc %}
+<cv-rail class="cv-rail" style="--cv-rail-columns: {{ columns }}">
+  <div class="cv-shelf-heading">
+    <h2>{{ heading | escape }}</h2>
+    <div class="cv-shelf-heading__actions">
+      {% if link != blank %}<a class="cv-text-link" href="{{ link }}">View all</a>{% endif %}
+      {% render 'cv-rail-controls', rail_id: rail_id, previous: 'Previous products', next: 'Next products' %}
+    </div>
+  </div>
+  <ul id="{{ rail_id }}" class="cv-rail__track" data-cv-track role="list" aria-label="{{ heading | escape }}">
+    {% for item in products limit: limit %}
+      <li>
+        {% render 'card-product', card_product: item, media_aspect_ratio: 'square', show_secondary_image: true, show_rating: true, section_id: rail_id, quick_add: 'standard', product_view_context: 'collection' %}
+      </li>
+    {% endfor %}
+  </ul>
+</cv-rail>

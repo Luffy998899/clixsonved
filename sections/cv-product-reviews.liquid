@@ -1,0 +1,198 @@
+<div class="cv-wrap cv-section-space cv-reviews-section">
+  <h2 class="cv-reviews__heading">Reviews for {{ product.title | escape }}</h2>
+
+  <div class="cv-reviews__summary">
+    <div class="cv-reviews__score">
+      <div class="cv-reviews__big">0.0/5</div>
+      <div class="cv-reviews__stars" aria-label="0 out of 5 stars">★★★★★</div>
+      <div class="cv-reviews__count">No reviews</div>
+    </div>
+    <div class="cv-reviews__bars">
+      {% for star in (1..5) reversed %}
+        <div class="cv-reviews__bar-row">
+          <span class="cv-reviews__star-label">{{ star }} <span class="cv-reviews__star-green">★</span></span>
+          <div class="cv-reviews__bar-track"><div class="cv-reviews__bar-fill" style="width: 0%;"></div></div>
+          <span class="cv-reviews__pct">0%</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="cv-reviews__cta">
+    <p class="cv-reviews__cta-title">Love our product? Share your experience with the world!</p>
+    <p class="cv-reviews__cta-sub">Your feedback is invaluable to us – Leave a review and let others discover the excellence you've found.</p>
+    <button type="button" class="cv-reviews__btn" onclick="var f=this.nextElementSibling; f.hidden=!f.hidden;">Write a review</button>
+    <form class="cv-reviews__form" hidden onsubmit="event.preventDefault(); this.innerHTML='<p class=\'cv-reviews__thanks\'>Thank you! Your review has been submitted for moderation.</p>';">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea rows="3" placeholder="Write your review..." required></textarea>
+      <button type="submit" class="cv-reviews__btn">Submit review</button>
+    </form>
+  </div>
+
+  <div class="cv-reviews__filters">
+    <span class="cv-reviews__filter-label">Filter by</span>
+    <div class="cv-reviews__pills">
+      <button type="button" class="cv-reviews__pill">Has media</button>
+      <button type="button" class="cv-reviews__pill">Verified purchase</button>
+      <button type="button" class="cv-reviews__pill">5 stars</button>
+      <button type="button" class="cv-reviews__pill">4 stars</button>
+      <button type="button" class="cv-reviews__pill">3 stars</button>
+      <button type="button" class="cv-reviews__pill">2 stars</button>
+      <button type="button" class="cv-reviews__pill">1 star</button>
+    </div>
+  </div>
+
+  <div class="cv-reviews__empty">
+    <div class="cv-reviews__empty-icon" aria-hidden="true">⊘</div>
+    <p class="cv-reviews__empty-title">Currently no feedback or reviews available</p>
+    <p class="cv-reviews__empty-sub">It looks like there are no reviews available for this item at the moment. Be the first to share your thoughts and experiences!</p>
+  </div>
+</div>
+
+<div class="cv-wrap cv-section-space cv-fbt-section">
+  <h2 class="cv-fbt__heading">Frequently Bought Together</h2>
+  <ul class="cv-fbt__grid" role="list">
+    {% assign fbt_shown = 0 %}
+    {% for item in collections.all.products limit: 8 %}
+      {% if item.id != product.id and fbt_shown < 4 %}
+        <li>
+          {% render 'card-product', card_product: item, media_aspect_ratio: 'square', show_secondary_image: true, show_rating: true, section_id: section.id, quick_add: 'none', product_view_context: 'collection' %}
+        </li>
+        {% assign fbt_shown = fbt_shown | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+    {% if fbt_shown < 4 %}
+      {% assign mock_titles = 'Ayurvedic Liver Care Drops,Digestive Wellness Syrup,Herbal Immunity Capsules,Natural Joint Relief Oil' | split: ',' %}
+      {% assign mock_photos = 'amla,tea,turmeric,rituals' | split: ',' %}
+      {% for i in (fbt_shown..3) %}
+        <li>
+          <div class="card-wrapper product-card-wrapper cv-shop-card">
+            <div class="card card--standard card--media">
+              <div class="card__inner ratio" style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent media--hover-effect">
+                    {% assign p_name = mock_photos[i] | default: 'turmeric' %}
+                    {% render 'cv-photo', photograph: p_name, sizes: '(min-width: 990px) 25vw, 50vw' %}
+                  </div>
+                </div>
+              </div>
+              <div class="card__content">
+                <div class="card__information">
+                  <h3 class="card__heading">
+                    <a href="{{ routes.all_products_collection_url }}" class="full-unstyled-link">
+                      {{ mock_titles[i] | default: 'Ayurvedic Wellness Formula' }}
+                    </a>
+                  </h3>
+                  <div class="card-information">
+                    <div class="price price--on-sale">
+                      <div class="price__container">
+                        <div class="price__sale">
+                          <span class="price-item price-item--regular"><s>Rs. 999.00</s></span>
+                          <span class="price-item price-item--sale">Rs. 799.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
+</div>
+
+<style>
+  .cv-reviews__heading, .cv-fbt__heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+    margin: 0 0 20px;
+  }
+
+  .cv-reviews__summary {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    padding: 20px 0;
+    border-top: 1px solid #e6ece2;
+    border-bottom: 1px solid #e6ece2;
+    align-items: center;
+  }
+
+  .cv-reviews__score { text-align: center; border-right: 1px solid #e6ece2; padding-right: 20px; }
+  .cv-reviews__big { font-size: 26px; font-weight: 700; color: #111111; }
+  .cv-reviews__stars { color: #9ca3af; font-size: 18px; letter-spacing: 2px; margin: 4px 0; }
+  .cv-reviews__count { font-size: 13px; color: #6d7480; }
+
+  .cv-reviews__bars { display: flex; flex-direction: column; gap: 6px; }
+  .cv-reviews__bar-row { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 10px; font-size: 13px; }
+  .cv-reviews__star-green { color: #0f766e; }
+  .cv-reviews__bar-track { height: 6px; background: #eef2f5; border-radius: 999px; overflow: hidden; }
+  .cv-reviews__bar-fill { height: 100%; background: #0f766e; }
+  .cv-reviews__pct { text-align: right; color: #6d7480; }
+
+  .cv-reviews__cta { text-align: center; padding: 28px 16px; border-bottom: 1px solid #e6ece2; }
+  .cv-reviews__cta-title { font-weight: 700; font-size: 15px; color: #111111; margin: 0 0 6px; }
+  .cv-reviews__cta-sub { font-size: 13px; color: #6d7480; margin: 0 0 16px; }
+  .cv-reviews__btn {
+    background: #0f766e;
+    color: #ffffff;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cv-reviews__form { max-width: 420px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 10px; }
+  .cv-reviews__form input, .cv-reviews__form textarea { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+  .cv-reviews__thanks { color: #0f766e; font-weight: 600; }
+
+  .cv-reviews__filters { padding: 18px 0; }
+  .cv-reviews__filter-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 10px; color: #111111; }
+  .cv-reviews__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cv-reviews__pill {
+    padding: 6px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 12px;
+    color: #374151;
+    cursor: pointer;
+  }
+
+  .cv-reviews__empty { text-align: center; padding: 28px 16px; }
+  .cv-reviews__empty-icon {
+    width: 40px; height: 40px; margin: 0 auto 10px;
+    border-radius: 50%; background: #9ca3af; color: #ffffff;
+    display: grid; place-items: center; font-size: 20px;
+  }
+  .cv-reviews__empty-title { font-weight: 700; font-size: 14px; color: #111111; margin: 0 0 4px; }
+  .cv-reviews__empty-sub { font-size: 13px; color: #6d7480; margin: 0; }
+
+  .cv-fbt__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .cv-reviews__summary { grid-template-columns: 1fr; }
+    .cv-reviews__score { border-right: 0; padding-right: 0; border-bottom: 1px solid #e6ece2; padding-bottom: 16px; }
+    .cv-fbt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product reviews & FBT",
+  "class": "cv-section",
+  "presets": [{"name": "Product reviews & FBT"}]
+}
+{% endschema %}

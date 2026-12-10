@@ -1,0 +1,47 @@
+{% doc %}
+  Renders product-specific editorial content with merchant-configurable headings.
+  @param {product} product - Current Shopify product.
+  @param {object} block - Product detail block with heading and policy overrides.
+{% enddoc %}
+{%- liquid
+  assign keys = 'description|benefits|ingredients|how_to_use|specifications|why_choose' | split: '|'
+  assign default_labels = 'About this product|Key benefits|Ingredients|How to use|Product specifications|Why choose this product' | split: '|'
+-%}
+{%- capture details -%}
+  {% for key in keys %}
+    {% assign detail = product.metafields.custom[key] %}
+    {% assign label_key = key | append: '_heading' %}
+    {% assign label = block.settings[label_key] | default: default_labels[forloop.index0] %}
+    {% if detail.value != blank or key == 'description' and product.description != blank %}
+      <div class="cv-product-detail{% if key == 'description' %} cv-product-detail--intro{% endif %}">
+        {% if block.type == 'cv_product_content' %}<h3>{{ label | escape }}</h3>{% else %}<h2>{{ label | escape }}</h2>{% endif %}
+        <div class="rte">
+          {% if detail.value != blank %}
+            {{ detail | metafield_tag }}
+          {% else %}
+            {{ product.description }}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+  {% if block.settings.shipping != blank or shop.shipping_policy.url != blank or shop.refund_policy.url != blank %}
+    <details class="cv-faq__row">
+      <summary>Shipping and returns{{ 'icon-caret.svg' | inline_asset_content }}</summary>
+      <div class="rte">
+        {{ block.settings.shipping }}
+        {% if shop.shipping_policy.url != blank %}<p><a href="{{ shop.shipping_policy.url }}">Shipping policy</a></p>{% endif %}
+        {% if shop.refund_policy.url != blank %}<p><a href="{{ shop.refund_policy.url }}">Returns policy</a></p>{% endif %}
+      </div>
+    </details>
+  {% endif %}
+  {% if block.settings.care != blank %}
+    <details class="cv-faq__row">
+      <summary>Customer care{{ 'icon-caret.svg' | inline_asset_content }}</summary>
+      <div class="rte">{{ block.settings.care }}</div>
+    </details>
+  {% endif %}
+{%- endcapture -%}
+{% if details != blank %}
+  <div class="cv-product-details" {{ block.shopify_attributes }}>{{ details }}</div>
+{% endif %}
