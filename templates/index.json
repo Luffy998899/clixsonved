@@ -1,46 +1,51 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "campaign": {
       "type": "cv-hero",
-      "settings": {
-        "autoplay": false,
-        "interval": 6
-      },
       "blocks": {
         "daily": {
           "type": "slide",
           "settings": {
+            "product": "",
             "photograph": "none",
             "mobile_photo": "none",
-            "placement": "studio",
             "focal_y": 50,
+            "alt": "",
+            "eyebrow": "Clixson Ayurveda",
             "heading": "Ayurvedic wellness for every day",
             "caption": "Shop Ninja Oil and explore the Clixsonveda range.",
             "cta": "Explore the range",
             "url": "/collections/all",
-            "eyebrow": "Clixson Ayurveda"
+            "placement": "studio"
           }
         }
       },
       "block_order": [
         "daily"
-      ]
+      ],
+      "settings": {
+        "autoplay": false,
+        "interval": 6
+      }
     },
     "syrups": {
       "type": "cv-collection-rail",
-      "settings": {
-        "heading": "Ayurvedic Syrups",
-        "columns": 4,
-        "limit": 12,
-        "collection_handle": "ayurvedic-syrups",
-        "full_preview": true
-      },
       "blocks": {
         "formats": {
           "type": "preview",
           "settings": {
             "title": "Shop by format",
             "note": "Check the product page for bottle size and packaging.",
+            "product": "",
             "photograph": "tea",
             "link": "#store-faq"
           }
@@ -50,6 +55,7 @@
           "settings": {
             "title": "Read the label",
             "note": "Review the information on the label before ordering.",
+            "product": "",
             "photograph": "amla",
             "link": "#store-faq"
           }
@@ -59,6 +65,7 @@
           "settings": {
             "title": "Check the ingredient list",
             "note": "Ask us if you need help locating an ingredient list.",
+            "product": "",
             "photograph": "tulsi",
             "link": "/pages/contact"
           }
@@ -68,6 +75,7 @@
           "settings": {
             "title": "Find the directions",
             "note": "Look for the product's own directions and serving information.",
+            "product": "",
             "photograph": "roots",
             "link": "#store-faq"
           }
@@ -77,6 +85,7 @@
           "settings": {
             "title": "Find storage information",
             "note": "Check the pack for storage instructions.",
+            "product": "",
             "photograph": "turmeric",
             "link": "#store-faq"
           }
@@ -86,6 +95,7 @@
           "settings": {
             "title": "Compare pack sizes",
             "note": "The net volume shown on the product page tells you what is included.",
+            "product": "",
             "photograph": "rituals",
             "link": "#store-faq"
           }
@@ -95,6 +105,8 @@
           "settings": {
             "title": "Ask about a syrup",
             "note": "Contact Clixsonveda for help with a product question.",
+            "product": "",
+            "photograph": "",
             "link": "/pages/contact"
           }
         }
@@ -107,40 +119,50 @@
         "storage",
         "size",
         "questions"
-      ]
+      ],
+      "settings": {
+        "heading": "Products",
+        "collection": "",
+        "collection_handle": "ayurvedic-syrups",
+        "anchor": "",
+        "full_preview": true,
+        "limit": 12,
+        "columns": 4
+      }
     },
     "benefits": {
       "type": "clix-benefits",
-      "settings": {
-        "heading": "Clean, Pure & Honest Care"
-      },
       "blocks": {
         "ayurvedic": {
           "type": "benefit",
           "settings": {
             "icon": "natural",
-            "title": "100% Ayurvedic\nProducts"
+            "title": "100% Ayurvedic\nProducts",
+            "link": ""
           }
         },
         "shipping": {
           "type": "benefit",
           "settings": {
             "icon": "free_shipping",
-            "title": "Free and Fast\nShipping"
+            "title": "Free and Fast\nShipping",
+            "link": ""
           }
         },
         "chemicals": {
           "type": "benefit",
           "settings": {
             "icon": "non_toxic",
-            "title": "No Harmful\nChemicals"
+            "title": "No Harmful\nChemicals",
+            "link": ""
           }
         },
         "payment": {
           "type": "benefit",
           "settings": {
             "icon": "secure_payment",
-            "title": "Safe Secure\nPayments"
+            "title": "Safe Secure\nPayments",
+            "link": ""
           }
         }
       },
@@ -149,17 +171,13 @@
         "shipping",
         "chemicals",
         "payment"
-      ]
+      ],
+      "settings": {
+        "heading": "Clean, Pure & Honest Care"
+      }
     },
     "about": {
       "type": "cv-about",
-      "settings": {
-        "heading": "Why Choose Clixsonveda?",
-        "content": "<p>Experience authentic Ayurveda with trusted, high-quality products crafted for your natural well-being.</p>",
-        "use_bundled_image": true,
-        "button_label": "Shop Now",
-        "button_link": "/collections/all"
-      },
       "blocks": {
         "quality": {
           "type": "benefit",
@@ -203,193 +221,17 @@
         "support",
         "guarantee",
         "eco"
-      ]
-    },
-    "jointcare": {
-      "type": "cv-collection-rail",
+      ],
       "settings": {
-        "heading": "Ayurvedic Joint Care",
-        "columns": 4,
-        "limit": 12,
-        "collection_handle": "ayurvedic-joint-care",
-        "full_preview": true
-      },
-      "blocks": {
-        "ninja": {
-          "type": "preview",
-          "settings": {
-            "title": "Ninja Oil",
-            "note": "",
-            "photograph": "roots",
-            "product": "ninja-oil"
-          }
-        },
-        "oil": {
-          "type": "preview",
-          "settings": {
-            "title": "Browse topical formats",
-            "note": "Check the label to see whether a product is intended for topical use.",
-            "photograph": "turmeric",
-            "link": "#store-faq"
-          }
-        },
-        "volume": {
-          "type": "preview",
-          "settings": {
-            "title": "Check the pack details",
-            "note": "Find the pack size and available options on the product page.",
-            "photograph": "roots",
-            "link": "#store-faq"
-          }
-        },
-        "using": {
-          "type": "preview",
-          "settings": {
-            "title": "Read application directions",
-            "note": "Use the directions on the specific product label.",
-            "photograph": "tulsi",
-            "link": "#store-faq"
-          }
-        },
-        "question": {
-          "type": "preview",
-          "settings": {
-            "title": "Ask a product question",
-            "note": "Use our contact page for help with product information.",
-            "link": "/pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "ninja",
-        "oil",
-        "volume",
-        "using",
-        "question"
-      ]
-    },
-    "jointhealth": {
-      "type": "cv-collection-rail",
-      "settings": {
-        "heading": "Joint Health Care",
-        "columns": 4,
-        "limit": 12,
-        "collection_handle": "joint-health-care",
-        "full_preview": true
-      },
-      "blocks": {
-        "compare": {
-          "type": "preview",
-          "settings": {
-            "title": "Compare product formats",
-            "note": "Use each product's description to see what is included.",
-            "photograph": "roots",
-            "link": "#store-faq"
-          }
-        },
-        "review": {
-          "type": "preview",
-          "settings": {
-            "title": "Review the ingredients",
-            "note": "Refer to the ingredient list for the specific product.",
-            "photograph": "turmeric",
-            "link": "#store-faq"
-          }
-        },
-        "details": {
-          "type": "preview",
-          "settings": {
-            "title": "Find product specifications",
-            "note": "Check pack size and available options before ordering.",
-            "photograph": "tea",
-            "link": "#store-faq"
-          }
-        },
-        "support": {
-          "type": "preview",
-          "settings": {
-            "title": "Get help choosing a format",
-            "note": "Contact us if you have a question about a product format.",
-            "photograph": "tulsi",
-            "link": "/pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "compare",
-        "review",
-        "details",
-        "support"
-      ]
-    },
-    "weight": {
-      "type": "cv-collection-rail",
-      "settings": {
-        "heading": "Weight Management",
-        "columns": 4,
-        "limit": 12,
-        "collection_handle": "weight-management",
-        "full_preview": true
-      },
-      "blocks": {
-        "label": {
-          "type": "preview",
-          "settings": {
-            "title": "Read serving information",
-            "note": "Find product-specific serving information on its label.",
-            "photograph": "amla",
-            "link": "#store-faq"
-          }
-        },
-        "format": {
-          "type": "preview",
-          "settings": {
-            "title": "Check the product format",
-            "note": "Compare the pack size and format on each product page.",
-            "photograph": "tulsi",
-            "link": "#store-faq"
-          }
-        },
-        "intended": {
-          "type": "preview",
-          "settings": {
-            "title": "Read the product description",
-            "note": "Check how the manufacturer describes the product and its intended use.",
-            "photograph": "turmeric",
-            "link": "#store-faq"
-          }
-        },
-        "ingredients": {
-          "type": "preview",
-          "settings": {
-            "title": "Check for listed allergens",
-            "note": "Read the ingredient list and allergen information on the pack.",
-            "photograph": "roots",
-            "link": "#store-faq"
-          }
-        },
-        "questions": {
-          "type": "preview",
-          "settings": {
-            "title": "Get help with product details",
-            "note": "Ask Clixsonveda about information you cannot find on a product page.",
-            "link": "/pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "label",
-        "format",
-        "intended",
-        "ingredients",
-        "questions"
-      ]
+        "heading": "Why Choose Clixsonveda?",
+        "content": "<p>Experience authentic Ayurveda with trusted, high-quality products crafted for your natural well-being.</p>",
+        "use_bundled_image": true,
+        "button_label": "Shop Now",
+        "button_link": "/collections/all"
+      }
     },
     "video": {
       "type": "cv-shoppable-video",
-      "settings": {
-        "heading": "Shop What You See"
-      },
       "blocks": {
         "product": {
           "type": "video_product",
@@ -401,21 +243,20 @@
       },
       "block_order": [
         "product"
-      ]
+      ],
+      "settings": {
+        "heading": "Shop What You See"
+      }
     },
     "testimonials": {
       "type": "cv-testimonials",
-      "settings": {
-        "heading": "Testimonials",
-        "show_empty": true,
-        "show_testimonials_preview": true
-      },
       "blocks": {
         "preview_asha": {
           "type": "testimonial",
           "settings": {
-            "customer": "Asha",
             "quote": "A short sample quote to check how the name, initials and stars line up.",
+            "customer": "Asha",
+            "detail": "",
             "rating": 5,
             "test_only": true
           }
@@ -423,8 +264,9 @@
         "preview_kabir": {
           "type": "testimonial",
           "settings": {
-            "customer": "Kabir",
             "quote": "This sample checks how a longer testimonial wraps on a phone and how the cards stay aligned as the row moves.",
+            "customer": "Kabir",
+            "detail": "",
             "rating": 4,
             "test_only": true
           }
@@ -432,8 +274,9 @@
         "preview_meera": {
           "type": "testimonial",
           "settings": {
-            "customer": "Meera",
             "quote": "This example shows a quote without a star rating.",
+            "customer": "Meera",
+            "detail": "",
             "rating": 0,
             "test_only": true
           }
@@ -441,8 +284,9 @@
         "preview_riya": {
           "type": "testimonial",
           "settings": {
-            "customer": "Riya",
             "quote": "Use this card to spot the second row moving in the opposite direction.",
+            "customer": "Riya",
+            "detail": "",
             "rating": 5,
             "test_only": true
           }
@@ -450,8 +294,9 @@
         "preview_dev": {
           "type": "testimonial",
           "settings": {
-            "customer": "Dev",
             "quote": "This sample begins on one line.\nA second line checks how the card handles a paragraph break.",
+            "customer": "Dev",
+            "detail": "",
             "rating": 4,
             "test_only": true
           }
@@ -459,8 +304,9 @@
         "preview_noor": {
           "type": "testimonial",
           "settings": {
-            "customer": "Noor",
             "quote": "One more sample to check the spacing between cards and the transition when the row loops.",
+            "customer": "Noor",
+            "detail": "",
             "rating": 5,
             "test_only": true
           }
@@ -473,83 +319,96 @@
         "preview_riya",
         "preview_dev",
         "preview_noor"
-      ]
+      ],
+      "settings": {
+        "heading": "Testimonials",
+        "show_empty": true,
+        "show_testimonials_preview": true,
+        "empty_text": "Tried something from Clixsonveda? Tell us about your experience.",
+        "speed": 20
+      }
     },
     "faq": {
       "type": "cv-faq",
-      "settings": {
-        "heading": "Frequently Asked Questions"
-      },
       "blocks": {
         "nutrition": {
           "type": "question",
           "settings": {
             "question": "Where can I find product and ingredient information?",
-            "nutrition_link": true,
-            "answer": "<p>Open a product page to read the information supplied for that item. Use our Contact page if you have a question about a label or ingredients.</p>"
+            "answer": "<p>Open a product page to read the information supplied for that item. Use our Contact page if you have a question about a label or ingredients.</p>",
+            "nutrition_link": true
           }
         },
         "shipping": {
           "type": "question",
           "settings": {
             "question": "Where can I see shipping costs?",
-            "answer": "<p>Enter your delivery address at checkout to see the shipping options and charges available for your order.</p>"
+            "answer": "<p>Enter your delivery address at checkout to see the shipping options and charges available for your order.</p>",
+            "nutrition_link": false
           }
         },
         "support": {
           "type": "question",
           "settings": {
             "question": "How can I get help with an order?",
-            "answer": "<p>Use the Contact page to send us your question. If you have an order number, include it so we can find your order.</p>"
+            "answer": "<p>Use the Contact page to send us your question. If you have an order number, include it so we can find your order.</p>",
+            "nutrition_link": false
           }
         },
         "payment": {
           "type": "question",
           "settings": {
             "question": "Where can I see the available payment methods?",
-            "answer": "<p>Checkout shows the payment methods available for your order.</p>"
+            "answer": "<p>Checkout shows the payment methods available for your order.</p>",
+            "nutrition_link": false
           }
         },
         "availability": {
           "type": "question",
           "settings": {
             "question": "How can I check if an item is in stock?",
-            "answer": "<p>Open the product page and choose your preferred option. The purchase button reflects its availability.</p>"
+            "answer": "<p>Open the product page and choose your preferred option. The purchase button reflects its availability.</p>",
+            "nutrition_link": false
           }
         },
         "track": {
           "type": "question",
           "settings": {
             "question": "How can I check my order status?",
-            "answer": "<p>Use the order-status link in your order confirmation. If you need help, contact us with your order number.</p>"
+            "answer": "<p>Use the order-status link in your order confirmation. If you need help, contact us with your order number.</p>",
+            "nutrition_link": false
           }
         },
         "about": {
           "type": "question",
           "settings": {
             "question": "What is Clixsonveda?",
-            "answer": "<p>Clixsonveda is an Ayurveda and wellness storefront. Browse the range or visit the About page to learn more.</p>"
+            "answer": "<p>Clixsonveda is an Ayurveda and wellness storefront. Browse the range or visit the About page to learn more.</p>",
+            "nutrition_link": false
           }
         },
         "shippingwhere": {
           "type": "question",
           "settings": {
             "question": "How do I check whether you deliver to my address?",
-            "answer": "<p>Enter your delivery address at checkout to see which shipping options are available.</p>"
+            "answer": "<p>Enter your delivery address at checkout to see which shipping options are available.</p>",
+            "nutrition_link": false
           }
         },
         "returns": {
           "type": "question",
           "settings": {
             "question": "Where can I find the returns policy?",
-            "answer": "<p>Check the policy links in the footer or contact Clixsonveda with your order details.</p>"
+            "answer": "<p>Check the policy links in the footer or contact Clixsonveda with your order details.</p>",
+            "nutrition_link": false
           }
         },
         "buy": {
           "type": "question",
           "settings": {
             "question": "Where can I shop the Clixsonveda range?",
-            "answer": "<p>Choose Products from the main menu to see our current catalog.</p>"
+            "answer": "<p>Choose Products from the main menu to see our current catalog.</p>",
+            "nutrition_link": false
           }
         }
       },
@@ -564,7 +423,10 @@
         "shippingwhere",
         "returns",
         "buy"
-      ]
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions"
+      }
     }
   },
   "order": [
@@ -572,9 +434,6 @@
     "syrups",
     "benefits",
     "about",
-    "jointcare",
-    "jointhealth",
-    "weight",
     "video",
     "testimonials",
     "faq"
