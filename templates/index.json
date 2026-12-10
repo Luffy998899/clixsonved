@@ -45,7 +45,7 @@
           "settings": {
             "title": "Shop by format",
             "note": "Check the product page for bottle size and packaging.",
-            "product": "",
+            "product": "baby-massage-oil",
             "photograph": "tea",
             "link": "#store-faq"
           }
@@ -55,7 +55,7 @@
           "settings": {
             "title": "Read the label",
             "note": "Review the information on the label before ordering.",
-            "product": "",
+            "product": "mogambo",
             "photograph": "amla",
             "link": "#store-faq"
           }
@@ -65,7 +65,7 @@
           "settings": {
             "title": "Check the ingredient list",
             "note": "Ask us if you need help locating an ingredient list.",
-            "product": "",
+            "product": "ninja-oil",
             "photograph": "tulsi",
             "link": "/pages/contact"
           }
@@ -75,7 +75,7 @@
           "settings": {
             "title": "Find the directions",
             "note": "Look for the product's own directions and serving information.",
-            "product": "",
+            "product": "mogambo",
             "photograph": "roots",
             "link": "#store-faq"
           }
